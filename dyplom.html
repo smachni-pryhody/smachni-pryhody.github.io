@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Диплом · Смачні пригоди</title>
+<link rel="stylesheet" href="hra.css">
+<style>@page{size:A4 landscape;margin:0}body{background:#eee;text-align:center}.dy{width:297mm;height:209mm;margin:12px auto;background:#FFFDF6;position:relative;padding:24mm 26mm;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.dy::before,.dy::after{content:"";position:absolute;left:0;right:0;height:16mm;background:url(img/vyshyvka.webp) 50% 0/auto 16mm repeat-x}.dy::before{top:0}.dy::after{bottom:0}
+.dy h1{font-size:19mm;letter-spacing:2mm}.dy h2{font-size:11mm;font-weight:900;color:#123A8C}.dy p{font-size:5.6mm;max-width:200mm}.dy .d{display:flex;flex-wrap:wrap;justify-content:center;gap:3mm 6mm}.dy .d img{width:26mm;height:15mm;object-fit:contain}.h1,.h2{position:absolute;bottom:20mm;height:42mm}.h1{left:12mm}.h2{right:12mm}.sg{margin-top:auto;font-size:4.6mm!important}@media print{.no{display:none}body{background:none}.dy{margin:0}}
+.no{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;padding:14px}.no input{font:600 20px Rubik,Arial,sans-serif;padding:12px 16px;border:3px solid #C99A2E;border-radius:14px;width:min(340px,90vw)}#wrap{overflow-x:auto}@media screen{.dy{zoom:var(--z,1)}}@media print{html,body{height:209mm;overflow:hidden;margin:0}#wrap{overflow:visible}.no{display:none}}</style></head><body>
+<div class="no"><label for="imia">Ім’я та прізвище</label><input id="imia" maxlength="40" autocomplete="off"><button class="go" type="button" id="druk">Надрукувати</button><a href="./#nahorody">Повернутися до гри</a></div>
+<div id="wrap"><div class="dy"><p>Гра-мандрівка за книгою завдань</p><h1>ДИПЛОМ</h1><p id="za"></p><h2 id="who">&nbsp;</h2><p id="sk"></p><div class="d" id="d"></div>
+<img class="h1" id="v" alt=""><img class="h2" id="o" alt=""><p class="sg" id="dt"></p></div></div>
+<script src="pics1.js"></script><script src="pics2.js"></script><script src="pics3.js"></script><script src="rivni.js"></script>
+<script>
+{
+  let s = { lv: {}, stars: 0 }; try { s = JSON.parse(localStorage.getItem("smachni-pryhody")).s; } catch (e) { /* ще не грали */ }
+  const $ = (i) => document.getElementById(i), pic = (k) => PICS[k + ".webp"] || "img/" + k + ".webp";
+  const got = HRA.ST.filter((x) => [1, 2, 3, 4].every((n) => s.lv[x.id + "-" + n])), all = got.length === 12;
+  $("za").textContent = all ? "справжнього знавця українських страв отримує" : "мандрівника країною «Смачні пригоди» отримує";
+  $("sk").textContent = all ? "Пройдено всі 12 станцій гри, зібрано всі страви. Зірок: " + s.stars + " зі 144." : "Зібрано страв: " + got.length + " із 12, зірок: " + s.stars + ".";
+  got.forEach((x) => { const i = new Image(); i.src = pic(x.dish); i.alt = ""; $("d").append(i); });
+  $("v").src = pic("vasylko"); $("o").src = pic("olenka"); $("dt").textContent = new Date().toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" });
+  const fit = () => document.body.style.setProperty("--z", Math.min(1, innerWidth / 1150)); fit(); addEventListener("resize", fit);
+  $("imia").oninput = (e) => { $("who").textContent = e.target.value || "\u00a0"; }; $("druk").onclick = () => print();
+}
+</script></body></html>

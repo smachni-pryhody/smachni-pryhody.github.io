@@ -1,0 +1,21 @@
+{
+ "name": "Смачні пригоди",
+ "short_name": "Смачні пригоди",
+ "lang": "uk",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#EAF6FC",
+ "theme_color": "#7A1212",
+ "icons": [
+  {
+   "src": "img/ikonka-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/ikonka-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  }
+ ]
+}
