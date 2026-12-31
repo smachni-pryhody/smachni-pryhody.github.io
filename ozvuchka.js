@@ -10,7 +10,7 @@
   };
   window.HOLOS = (n, list) => { packs[n].list = list; };
   const pack = (n) => packs[n] || (packs[n] = new Promise((ok, no) => {   // пакет фраз — скрипт, тож працює і з сайту, і з диска
-    const s = document.createElement("script"); s.src = "holos/" + n + ".js"; s.onload = () => (packs[n].list ? ok(packs[n].list) : no()); s.onerror = () => { delete packs[n]; s.remove(); no(); }; document.head.append(s);
+    const s = document.createElement("script"); s.src = (window.HOLOS_URL || "holos/") + n + ".js" + (window.HOLOS_V || ""); s.onload = () => (packs[n].list ? ok(packs[n].list) : no()); s.onerror = () => { delete packs[n]; s.remove(); no(); }; document.head.append(s);
   }));
   const load = async (k) => bits[k] || (bits[k] = "data:audio/mpeg;base64," + (await pack(ix[k][0]))[ix[k][1]]);
   KL.stopSay = function () { turn++; A.pause(); voiceStop(); };
